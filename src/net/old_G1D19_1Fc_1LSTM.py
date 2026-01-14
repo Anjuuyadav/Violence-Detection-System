@@ -1,4 +1,6 @@
-import tensorflow as tf
+import tensorflow.compat.v1 as tf
+tf.disable_v2_behavior()
+
 from src.net.NetBase import *
 from src.layers.BasicLayers import *
 from src.layers.RNN import *

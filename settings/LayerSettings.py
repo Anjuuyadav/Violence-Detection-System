@@ -1,4 +1,6 @@
-import tensorflow as tf
+import tensorflow.compat.v1 as tf
+tf.disable_v2_behavior()
+
 
 FLOAT_TYPE = tf.float32
 
@@ -29,4 +31,5 @@ LEAKY_RELU_FACTOR=0.1
 BATCH_NORMALIZATION_MOVING_AVERAGE_DECAY_RATIO=0.997
 
 # LSTM
-LSTM_INITIALIZER = tf.contrib.layers.variance_scaling_initializer()
+LSTM_INITIALIZER = tf.keras.initializers.VarianceScaling()
+

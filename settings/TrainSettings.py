@@ -1,4 +1,6 @@
-import tensorflow as tf
+import tensorflow.compat.v1 as tf
+tf.disable_v2_behavior()
+
 import settings.DataSettings as dataSettings
 
 '''
@@ -14,12 +16,12 @@ import settings.DataSettings as dataSettings
       The output of the total network will be the shape:
     [BATCH_SIZE, UNROLLED_SIZE, NUMBER_OF_CATEGORIES]
 '''
-BATCH_SIZE = 4
-UNROLLED_SIZE = 40
+BATCH_SIZE = 2
+UNROLLED_SIZE = 16
 #BATCH_SIZE = 40
 #UNROLLED_SIZE = 2
 
-PRETRAIN_MODEL_PATH_NAME = "temp/model/save_epoch_10/ViolenceNet.ckpt"
+PRETRAIN_MODEL_PATH_NAME = ""
 #PRETRAIN_MODEL_PATH_NAME = "/home/ubuntu/ViolenceDetection/temp/model/save_epoch_14/ViolenceNet.ckpt"
 
 '''
@@ -28,15 +30,15 @@ PRETRAIN_MODEL_PATH_NAME = "temp/model/save_epoch_10/ViolenceNet.ckpt"
 '''
 NAME_SCOPES_NOT_TO_RECOVER_FROM_CHECKPOINT = []
 
-MAX_TRAINING_EPOCH = 15
+MAX_TRAINING_EPOCH = 5
 
 EPOCHS_TO_START_SAVE_MODEL = 1
 PATH_TO_SAVE_MODEL = "temp/G2D19_P2OF_ResHB_1LSTM_dataAug_expLR"
 MAX_TRAINING_SAVE_MODEL = MAX_TRAINING_EPOCH
-PERFORM_DATA_AUGMENTATION = True
+PERFORM_DATA_AUGMENTATION = False
 
 def GetOptimizer(learningRate_):
-	return tf.train.AdamOptimizer(learning_rate=learningRate_)
+	return tf.keras.optimizers.Adam(learning_rate=learningRate_)
 
 '''
     Following list three different LearningRate decay methods:
@@ -122,7 +124,7 @@ def GetLearningRate(currentEpoch_, currentStep_):
 '''
 WAITING_QUEUE_MAX_SIZE = 180
 LOADED_QUEUE_MAX_SIZE = 80
-NUMBER_OF_LOAD_DATA_THREADS=4
+NUMBER_OF_LOAD_DATA_THREADS=2
 
 MAX_GRADIENT_VALUE = 5.0
 MIN_GRADIENT_VALUE = -5.0

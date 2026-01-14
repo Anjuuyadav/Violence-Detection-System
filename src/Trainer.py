@@ -1,6 +1,8 @@
 import os
 import cv2
-import tensorflow as tf
+import tensorflow.compat.v1 as tf
+tf.disable_v2_behavior()
+
 import settings.TrainSettings as trainSettings
 import settings.DataSettings as dataSettings
 from src.data.DataManager import TrainDataManager, BatchData

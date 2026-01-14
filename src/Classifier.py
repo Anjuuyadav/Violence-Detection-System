@@ -1,4 +1,6 @@
-import tensorflow as tf
+import tensorflow.compat.v1 as tf
+tf.disable_v2_behavior()
+
 import settings.LayerSettings as layerSettings
 import settings.NetSettings as netSettings
 import settings.DataSettings as dataSettings

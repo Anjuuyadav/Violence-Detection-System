@@ -1,8 +1,8 @@
 import numpy as np
 
-PATH_TO_TRAIN_SET_CATELOG = '/home/ubuntu/ViolenceDetection/tools/train.txt'
-PATH_TO_VAL_SET_CATELOG = '/home/ubuntu/ViolenceDetection/tools/val.txt'
-PATH_TO_TEST_SET_CATELOG = '/home/ubuntu/ViolenceDetection/tools/test.txt'
+PATH_TO_TRAIN_SET_CATELOG =  r'C:\Users\Anju\Desktop\violence-detection\tools\train.txt'
+PATH_TO_VAL_SET_CATELOG = r'C:\Users\Anju\Desktop\violence-detection\tools\val.txt'
+PATH_TO_TEST_SET_CATELOG = r'C:\Users\Anju\Desktop\violence-detection\tools\test.txt'
 
 '''
     The input will be (BATCH_SIZE, UNROLLED_SIZE, GROUPED_SIZE, IMAGE_SIZE, IMAGE_SIZE, 3)
@@ -12,7 +12,9 @@ PATH_TO_TEST_SET_CATELOG = '/home/ubuntu/ViolenceDetection/tools/test.txt'
 		  net for one inference.  For example, the P2D19_1Fc_1LSTM take two frame
 		  images as its input.
 '''
-GROUPED_SIZE = 2
+
+UNROLLED_SIZE = 16
+GROUPED_SIZE = 1
 IMAGE_SIZE = 224
 IMAGE_CHANNELS = 3
 
